@@ -26,7 +26,7 @@ const HIW = [
 export default function HowItWorksSection({ ref }) {
   return (
 
-    <section ref={ref} className={styles.section} aria-labelledby="Как пользоваться товаром">
+    <section ref={ref} className={styles.section} aria-labelledby="how_it_works-title">
       <div className={styles.inner}>
         
         <header className={styles.header}>

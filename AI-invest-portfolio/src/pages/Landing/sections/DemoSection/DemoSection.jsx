@@ -6,7 +6,7 @@ export default function DemoSection({ ref }) {
       <div className={styles.inner}>
         <header className={styles.header}>
           <span className={styles.eyebrow}>Демо-версия</span>
-          <h2 id="features-title" className={styles.title}>
+          <h2 id="demo-title" className={styles.title}>
             Демоверсия нейросети
           </h2>
           <p className={styles.subtitle}>

@@ -1,0 +1,150 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+.section {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: $spacing-2xl $spacing-lg;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xl;
+  width: 100%;
+  max-width: $content-max-width;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  align-items: flex-start;
+}
+
+.eyebrow {
+  font-family: $font-family-monospace;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  letter-spacing: $letter-spacing-caps;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.title {
+  font-size: clamp($font-size-xl, 3vw, 2.5rem);
+  font-weight: $font-weight-bold;
+  line-height: 1.15;
+}
+
+.subtitle {
+  font-size: $font-size-lg;
+  line-height: 1.6;
+  color: var(--color-secondary);
+  max-width: 50ch;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-lg;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include respond-up($bp-lg) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-xl;
+  }
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+  padding: $spacing-xl;
+  border: 1px solid var(--border-secondary);
+  border-radius: $radius-lg;
+  background: var(--bg-surface-primary);
+}
+
+.highlighted {
+  border-color: var(--color-accent);
+}
+
+.planHeader {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.planName {
+  font-family: $font-family-monospace;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  letter-spacing: $letter-spacing-caps;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.planPrice {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  line-height: 1;
+}
+
+.planPeriod {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-regular;
+  color: var(--color-secondary);
+}
+
+.planFeatures {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex: 1;
+
+  li {
+    font-size: $font-size-sm;
+    line-height: 1.5;
+    color: var(--color-secondary);
+
+    &::before {
+      content: '— ';
+      color: var(--color-accent);
+    }
+  }
+}
+
+.planCta {
+  padding: $spacing-md $spacing-lg;
+  border: 1px solid var(--border-primary);
+  border-radius: $radius-sm;
+  font-weight: $font-weight-medium;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background: var(--bg-surface-hover);
+  }
+}
+
+.highlighted .planCta {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent, #fff);
+
+  &:hover {
+    opacity: 0.9;
+    background: var(--color-accent);
+  }
+}
