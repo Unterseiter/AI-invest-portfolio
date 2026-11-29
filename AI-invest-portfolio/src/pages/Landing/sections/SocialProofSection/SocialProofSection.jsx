@@ -13,7 +13,7 @@ export default function SocialProofSection({ ref }) {
       <div className={styles.inner}>
         <header className={styles.header}>
           <span className={styles.eyebrow}>Ключевые факты</span>
-          <h2 className={styles.title}>Цифры, а не обещания</h2>
+          <h2 id="social_proof-title" className={styles.title}>Цифры, а не обещания</h2>
           <p className={styles.subtitle}>
             Всё, что важно знать о продукте — коротко и по делу.
           </p>
