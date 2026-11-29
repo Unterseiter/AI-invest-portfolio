@@ -1,7 +1,10 @@
 import { create } from 'zustand';
 
-const STORAGE_KEY = 'theme-mode'; // 'light' | 'dark' | 'cyberp' | 'system'
-const MODES = ['light', 'dark', 'cyberp', 'system'];
+const STORAGE_KEY = 'theme-mode'; // одно из значений MODES
+
+// Единый список режимов темы — источник правды для store, тогглера и настроек.
+// Добавляя тему, расширяем именно здесь (плюс палитра и _themes.scss).
+export const MODES = ['light', 'dark', 'cyberp', 'paper', 'espresso', 'system'];
 
 const systemQuery = () => window.matchMedia('(prefers-color-scheme: dark)');
 
@@ -19,7 +22,11 @@ const resolveDataset = (mode) =>
   mode === 'system' ? (systemQuery().matches ? 'dark' : 'light') : mode;
 
 // Тема для потребителей (графики): только 'light' | 'dark'
-const resolveTheme = (mode) => (resolveDataset(mode) === 'light' ? 'light' : 'dark');
+// Светлые палитры: light и paper; всё остальное считаем тёмным.
+const resolveTheme = (mode) => {
+  const dataset = resolveDataset(mode);
+  return dataset === 'light' || dataset === 'paper' ? 'light' : 'dark';
+};
 
 const apply = (mode) => {
   document.documentElement.dataset.theme = resolveDataset(mode);

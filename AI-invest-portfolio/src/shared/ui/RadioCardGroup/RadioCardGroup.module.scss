@@ -1,6 +1,7 @@
 .group {
   width: auto;
   display: flex;
+  flex-wrap: wrap;
   flex-direction: row;
   gap: $spacing-sm;
 }
@@ -8,6 +9,7 @@
 .option {
   position: relative;
   display: block;
+  flex: 1 1 180px;
   cursor: pointer;
 }
 

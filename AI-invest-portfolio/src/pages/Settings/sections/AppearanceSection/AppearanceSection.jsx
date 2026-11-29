@@ -8,8 +8,8 @@ const THEME_OPTIONS = [
   { value: 'light', label: 'Светлая', hint: 'Строгая деловая светлая тема' },
   { value: 'dark', label: 'Тёмная', hint: 'Терминал трейдера: чёрный и янтарь' },
   { value: 'cyberp', label: 'Киберпанк', hint: 'Неоновая тёмная тема' },
-  { value: 'paper', label: 'Бумага', hint: '---' },
-  { value: 'espresso', label: 'Еспрессо темная', hint: '---' },
+  { value: 'paper', label: 'Бумага', hint: 'Тёплый редакционный светлый вариант' },
+  { value: 'espresso', label: 'Еспрессо', hint: 'Тёплая тёмная тема' },
   { value: 'system', label: 'Системная', hint: 'Следует настройкам вашей ОС' },
 ];
 
