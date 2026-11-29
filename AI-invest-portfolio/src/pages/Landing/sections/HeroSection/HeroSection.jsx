@@ -4,7 +4,7 @@ import styles from './HeroSection.module.scss';
 
 export default function HeroSection() {
   return (
-    <section className={styles.hero} aria-label='Знакомство с продуктом'>
+    <section className={styles.hero} aria-labelledby='Знакомство с продуктом'>
       <CandleTrail />
       <div className={styles.content}>
         <span className={styles.eyebrow}>AI · Портфель · Прогноз</span>
